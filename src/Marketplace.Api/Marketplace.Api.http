@@ -1,0 +1,101 @@
+@Marketplace.Api_HostAddress = http://localhost:5015
+
+### Health Check
+GET {{Marketplace.Api_HostAddress}}/api/v1/health
+Accept: application/json
+
+###
+
+### Register User
+POST {{Marketplace.Api_HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123",
+  "confirmPassword": "password123",
+  "displayName": "Test User"
+}
+
+###
+
+### Login User
+POST {{Marketplace.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+###
+
+### Get Current User (requires Authorization header)
+GET {{Marketplace.Api_HostAddress}}/api/v1/auth/me
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+Accept: application/json
+
+###
+
+### Refresh Token (uses HttpOnly cookie)
+POST {{Marketplace.Api_HostAddress}}/api/v1/auth/refresh
+Content-Type: application/json
+
+###
+
+### Logout (requires Authorization header)
+POST {{Marketplace.Api_HostAddress}}/api/v1/auth/logout
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+Content-Type: application/json
+
+###
+
+### Register Admin User
+POST {{Marketplace.Api_HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "admin123",
+  "confirmPassword": "admin123",
+  "displayName": "Admin User"
+}
+
+###
+
+### Test Validation - Invalid Email
+POST {{Marketplace.Api_HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "invalid-email",
+  "password": "password123",
+  "confirmPassword": "password123",
+  "displayName": "Test User"
+}
+
+###
+
+### Test Validation - Password Mismatch
+POST {{Marketplace.Api_HostAddress}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "email": "test2@example.com",
+  "password": "password123",
+  "confirmPassword": "different123",
+  "displayName": "Test User"
+}
+
+###
+
+### Test Login - Invalid Credentials
+POST {{Marketplace.Api_HostAddress}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "wrongpassword"
+}
+
+###
